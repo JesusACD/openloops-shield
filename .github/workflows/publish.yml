@@ -13,8 +13,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
@@ -24,11 +24,9 @@ jobs:
       - run: npm run test
       - run: npm run build
       - name: Publish to npm with Provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then
-            npm publish --provenance --access public --tag next
+            npm publish --provenance --access public --tag next --ignore-scripts
           else
-            npm publish --provenance --access public
+            npm publish --provenance --access public --ignore-scripts
           fi
